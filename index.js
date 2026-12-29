@@ -23,6 +23,13 @@ const logger       = require('lib/logger');
 const json         = require('lib/core/json');
 
 const pkg = require(path.join(defines.HF_APP_HOME, 'package.json'));
+const action = config.getAction();
+
+if (!config.hasConfiguration() && action !== 'help' && action !== 'init') {
+  console.error('Missing server-config.json. Run "hf %s" from the project directory.', action);
+  process.exitCode = 1;
+  return;
+}
 
 logger.info();
 logger.info('%s (%s)', pkg.title, pkg.version);
@@ -44,7 +51,7 @@ logger.info('User:    %s', defines.USER_HOME_PATH);
 logger.info('HF Path: %s', defines.HF_APP_HOME);
 logger.info('');
 
-actionLoader.find(config.getAction())
+actionLoader.find(action)
   .then(function (actionProvider) {
     return actionProvider.run();
   })
