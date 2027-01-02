@@ -18,6 +18,9 @@
   "bin": {
     "hf": "index.js"
   },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node index.js",
     "test": "./node_modules/.bin/mocha"
