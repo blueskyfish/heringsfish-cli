@@ -6,11 +6,15 @@
   },
   "maven": {
     "home": "-",
-    "project": "-",
+    "project": "{project.home}/pom.xml",
     "setting": "-"
   },
   "command": {
-    "timeout": 0
+    "timeout": 0,
+    "asadmin": {
+      "win32": "{server.home}/bin/asadmin.bat",
+      "unix": "{server.home}/bin/asadmin"
+    }
   },
   "domain": {
     "name": "-",
@@ -21,7 +25,6 @@
       "JDBC-Name": {
         "dataSourceClassName": "com.mysql.jdbc.Driver",
         "restype": "javax.sql.DataSource",
-        "": "",
         "properties": {
           "user": "user",
           "password": "password",
