@@ -27,6 +27,8 @@ module.exports.describe = process.platform === 'win32' ? describe.skip : describ
 module.exports.create = function () {
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'hf-'));
   const project = {
+    cwd: cwd,
+
     config: {
       name: 'demo',
       server: { home: '{project.home}' },
@@ -43,9 +45,11 @@ module.exports.create = function () {
     // additional environment variables for "hf"
     env: {},
 
-    // runs "hf" with the current state of "project.config"
+    // runs "hf" with the current state of "project.config", or without changing the file if it is null
     run: function (args, failOn) {
-      fs.writeFileSync(path.join(cwd, 'server-config.json'), JSON.stringify(project.config));
+      if (project.config) {
+        fs.writeFileSync(path.join(cwd, 'server-config.json'), JSON.stringify(project.config));
+      }
       const result = spawnSync(process.execPath, [cli].concat(args), {
         cwd: cwd,
         encoding: 'utf8',
