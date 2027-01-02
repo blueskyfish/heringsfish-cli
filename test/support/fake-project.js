@@ -40,13 +40,16 @@ module.exports.create = function () {
       command: { asadmin: '{server.home}/bin/asadmin' }
     },
 
+    // additional environment variables for "hf"
+    env: {},
+
     // runs "hf" with the current state of "project.config"
     run: function (args, failOn) {
       fs.writeFileSync(path.join(cwd, 'server-config.json'), JSON.stringify(project.config));
       const result = spawnSync(process.execPath, [cli].concat(args), {
         cwd: cwd,
         encoding: 'utf8',
-        env: Object.assign({}, process.env, { FAIL_ON: failOn || '' })
+        env: Object.assign({}, process.env, project.env, { FAIL_ON: failOn || '' })
       });
       assert.ifError(result.error);
       return result;
