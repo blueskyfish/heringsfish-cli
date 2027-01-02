@@ -23,4 +23,14 @@ fakeProject.describe('Actions', function () {
       assert.doesNotMatch(result.stdout, /Deprecated/);
     });
   });
+
+  it('runs the maven goal "test"', function () {
+    const result = project.run(['test', '-c', '-p', 'integration']);
+    assert.strictEqual(result.status, 0, result.stdout);
+    assert.deepStrictEqual(project.commandLines(), ['mvn -f pom.xml clean test -P integration']);
+  });
+
+  it('returns the exit code of failed tests', function () {
+    assert.strictEqual(project.run(['test'], 'test').status, 3);
+  });
 });
