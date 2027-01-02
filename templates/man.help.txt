@@ -29,4 +29,3 @@ List of action:
 
 Compound Action:
   restart              stops the application server first and then restarts it.
-  redeploy             removes the deployed maven artifacts and then they deployed again.
