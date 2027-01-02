@@ -38,9 +38,9 @@ The following programs or modules are necessary:
 
 * [Node JS][nodejs]: Version 24 or newer. This cli is tested with the versions 24 and 26.
 * Linux or macOS. Windows is not supported.
-* Set the environment variable `JAVA_HOME` must be set.
+* The environment variable `JAVA_HOME` must be set.
 * Application Server [Glassfish 4.1][glassfish] or [Payara 4.1][payara]: Just install the server somewhere on your computer or in the project.
-* [Maven][maven]: The command `mvn` should in your `PATH` or setup in the configuration
+* [Maven][maven]: The home directory must be set in the configuration. `hf init` sets it if the command `mvn` is in your `PATH`.
 * An Java IDE :-)
 
 
@@ -126,7 +126,7 @@ The configure settings are in the file `server-config.json`. This file is in the
 | `server.home`       | String | The path to the Application Server                                                             |
 | `maven.home`        | String | The path to the Maven installation                                                             |
 | `maven.setting`     | String | The Maven settings.xml file                                                                    |
-| `maven.project`     | String | The `om.xml`of the Project.                                                                    |
+| `maven.project`     | String | The `pom.xml` of the project.                                                                   |
 | `domain.name`       | String | The domain name in the Application Server.                                                     |
 | `domain.home`       | String | The path to the domain directory.                                                              |
 | `domain.deploy`     | Map    | A map with the deployment files.                                                               |
@@ -194,7 +194,9 @@ The configure settings are in the file `server-config.json`. This file is in the
 
 | Action     | Optional additional Arguments | Description                                                                                                            |
 |------------|-------------------------------|------------------------------------------------------------------------------------------------------------------------|
-| `init`     | -                             | Create the config settings in the current project folder.                                                              |
+| `init`     |                               | Create the config settings in the current project folder.                                                              |
+| &nbsp;     | `-f` or `--force`             | Override an existing configuration file.                                                                               |
+| &nbsp;     | `-l` or `--list`              | Display the created configuration.                                                                                     |
 | `create`   | -                             | Creates the domain on the application server.                                                                          |
 | `start`    | -                             | Starts the application server with the domain.                                                                         |
 | `restart`  |                               | Stops and starts the application server with the domain.                                                               |
@@ -249,14 +251,14 @@ The configure settings are in the file `server-config.json`. This file is in the
 
 ### Replaced Variables
 
-Certain variables can be replaced. The Application Server can be included in the project. By means of the variable project.home the directory of the project can be used.
+Certain variables can be replaced. The Application Server can be included in the project. By means of the variable `{project.home}` the directory of the project can be used.
 
 For Example:
 
 ```json
 {
   "server": {
-    "name": "${project.home}/tools/payara-4.1.1.154"
+    "home": "{project.home}/tools/payara-4.1.1.154"
   }
 }
 ```

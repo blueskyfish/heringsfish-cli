@@ -30,10 +30,10 @@ Additional Arguments:
                        be used, they must be separated with a comma.
 
 Example:
-  $ hf build
-  $ hf build -c
-  $ hf build -c -p integration,bigData
-  $ hf build -qc
+  $ hf deploy
+  $ hf deploy -c
+  $ hf deploy -c -p integration,bigData
+  $ hf deploy -qc
 
 Note:
   -v | --verbose       display more information.
