@@ -74,9 +74,12 @@ actionLoader.find(action)
     }
     if (result && result.exitCode) {
       logger.info('Exist Code %s', result.exitCode);
+      process.exitCode = result.exitCode;
     }
     logger.info('');
-  }, function (reason) {
+  })
+  .catch(function (reason) {
+    process.exitCode = (reason && reason.exitCode) || 1;
     const text = json.stringify(reason).split('\n');
     logger.error('Error');
     _.forEach(text, function (s) {
