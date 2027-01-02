@@ -36,7 +36,8 @@ The CLI allows you to a [GlassFish][glassfish] or [Payara][payara] Application S
 
 The following programs or modules are necessary:
 
-* [Node JS][nodejs]: This cli is tested with the version 4.x and 6.x
+* [Node JS][nodejs]: Version 24 or newer. This cli is tested with the versions 24 and 26.
+* Linux or macOS. Windows is not supported.
 * Set the environment variable `JAVA_HOME` must be set.
 * Application Server [Glassfish 4.1][glassfish] or [Payara 4.1][payara]: Just install the server somewhere on your computer or in the project.
 * [Maven][maven]: The command `mvn` should in your `PATH` or setup in the configuration
