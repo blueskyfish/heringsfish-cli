@@ -29,9 +29,9 @@
   "dependencies": {
     "app-module-path": "^2.2.0",
     "colors": "^1.4.0",
-    "lodash": "^4.17.21",
+    "lodash": "^4.18.1",
     "minimist": "^1.2.6",
-    "moment": "^2.29.3",
+    "moment": "^2.31.0",
     "q": "^1.5.1"
   },
   "devDependencies": {
@@ -40,6 +40,12 @@
     "@types/minimist": "1.2.2",
     "@types/mocha": "^9.1.1",
     "@types/q": "^1.5.5",
-    "mocha": "^10.0.0"
+    "mocha": "^12.0.3"
+  },
+  "overrides": {
+    "mocha": {
+      "glob": "^15.0.21",
+      "minimatch": "^11.0.33"
+    }
   }
 }
