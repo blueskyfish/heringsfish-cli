@@ -45,6 +45,18 @@ describe('CLI configuration', function () {
     assert.match(result.stdout, /Display help for "build"/);
   });
 
+  it('describes every action in the help', function () {
+    const general = run(['help']).stdout;
+    fs.readdirSync(path.join(__dirname, '..', 'lib', 'actions')).forEach(function (filename) {
+      const match = /^action-(.+)-provider\.js$/.exec(filename);
+      if (match) {
+        const action = match[1];
+        assert.match(general, new RegExp('\\]\\s+' + action + '\\s{2,}\\S'), action);
+        assert.ok(fs.existsSync(path.join(__dirname, '..', 'templates', 'man.' + action + '.txt')), action);
+      }
+    });
+  });
+
   it('reports missing configuration for project actions without a stack trace', function () {
     const result = run(['build']);
     assert.strictEqual(result.status, 1);

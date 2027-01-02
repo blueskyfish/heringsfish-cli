@@ -22,6 +22,7 @@ List of action:
                        the list of deployed application on the server.
   deploy               deployed the maven artifacts to the application domain.
   undeploy             remove the maven artifacts from the application domain.
+  jdbc                 manages the jdbc connection pools and resources.
   build                start the maven build process
   clean                clean the maven build process
   test                 executes the maven test goal

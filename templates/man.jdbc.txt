@@ -7,7 +7,7 @@ Description:
 
 Sub Actions:
   - create   create a jdbc connection pool and resource with the given name
-  - drop     drop or delete a jdbc connection pool and resource with the given name
+  - delete   delete a jdbc connection pool and resource with the given name
   - list     display all jdbc connection pools and resources
   - ping     check the validation of the given name.
 
@@ -18,7 +18,7 @@ Additional Arguments:
   subAction     a sub action
   -n | --name   the jdbc name
   -v            verbose message
-  -q            quite (without output)
+  -q            quiet (without output)
 
 Example:
   $hf jdbc create -n testDB

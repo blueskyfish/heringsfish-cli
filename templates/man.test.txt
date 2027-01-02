@@ -10,7 +10,7 @@ Requirement in the configure file:
 
 
 Usage:
-  $ hf build [-c | --clean] | [-p profiles | --profile=profiles]
+  $ hf test [-c | --clean] | [-p profiles | --profile=profiles]
 
 Additional Arguments:
   -c | --clean         Add the clean goal to the maven build process.
